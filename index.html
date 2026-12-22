@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0f172a">
+<title>HSMM — Avtovağzal st.</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--line:#475569;--text:#f8fafc;--soft:#94a3b8;--acc:#f97316;--fs:17px;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.45 Roboto,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{padding:20px 16px 16px;border-bottom:4px solid var(--acc);background:var(--bg)}
+.wrap{max-width:700px;margin:0 auto;width:100%}
+h1{font-size:1.6em;font-weight:500;margin:0 0 8px}
+.sub{color:var(--soft);margin:0;font-size:.92em}
+main{flex:1;padding:20px 16px 32px;width:100%}
+.grid{display:grid;gap:12px}
+.tile{display:block;text-decoration:none;color:inherit;background:var(--card);border-left:5px solid var(--acc);border-radius:18px;padding:18px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tile strong{display:block;font-size:1.12em;margin-bottom:4px}
+.tile span{color:var(--soft);font-size:.9em}
+.foot{margin-top:20px;color:var(--soft);font-size:.84em;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Avtovağzal st. A. Babayev</h1>
+    <p class="sub">HSMM — İşarəvermə sualları, viktorina, mövzular və sürət arayışı</p>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="grid">
+      <a class="tile" href="./suallar.html">
+        <strong>Suallar</strong>
+        <span>50-lik səhifələmə, kateqoriya filtri və açılan düzgün cavablar</span>
+      </a>
+      <a class="tile" href="./viktorina.html">
+        <strong>Viktorina</strong>
+        <span>3 can, taymer, köməklər, səs effektləri və rütbə sistemi</span>
+      </a>
+      <a class="tile" href="./movzular.html">
+        <strong>Mövzular</strong>
+        <span>Yolayrıcı nasazlıqları, SAT-ALİ, avtobloklama, avtostop və mərkəzləşmə</span>
+      </a>
+      <a class="tile" href="./suretler.html">
+        <strong>Sürətlər</strong>
+        <span>Elektrik və təsərrüfat qatarları üçün sürət hədləri və axtarış</span>
+      </a>
+      <a class="tile" href="./xerite.html">
+        <strong>Xəritə</strong>
+        <span>Bakı metrosunun Qırmızı, Yaşıl və Bənövşəyi xətt stansiyaları</span>
+      </a>
+    </div>
+    <div class="foot">
+      <span id="qCount">Baza yüklənir...</span>
+      <span>hsmm · oflayn hazır</span>
+    </div>
+  </div>
+</main>
+<script src="./data.js"></script>
+<script>
+if (Array.isArray(window.Q)) {
+  document.getElementById("qCount").textContent = `${Q.length} test sualı`;
+}
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+}
+</script>
+</body>
+</html>
