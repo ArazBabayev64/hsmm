@@ -205,10 +205,11 @@ function render() {
 
   const chips = el("div", "row");
   btn("chip" + (activeIdx === -1 ? " on" : ""), `Hamısı (${TOPICS_DATA.length})`, () => { activeIdx = -1; render(); }, chips);
-  TOPICS_DATA.forEach((t, i) => {
+  if (activeIdx !== -1) {
+    const t = TOPICS_DATA[activeIdx];
     const shortTitle = t.title.replace(/^(\d+\.)\s*/, "$1 ");
-    btn("chip" + (activeIdx === i ? " on" : ""), shortTitle, () => { activeIdx = activeIdx === i ? -1 : i; render(); }, chips);
-  });
+    btn("chip on", shortTitle, () => { activeIdx = -1; render(); }, chips);
+  }
 
   const list = TOPICS_DATA.map((t, i) => ({ t, i })).filter(({ t, i }) => {
     if (activeIdx !== -1 && activeIdx !== i) return false;
