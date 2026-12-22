@@ -60,6 +60,7 @@ const size=d=>{fs=Math.min(24,Math.max(13,fs+d));document.documentElement.style.
 $("minus").onclick=()=>size(-2);$("plus").onclick=()=>size(2);
 
 const ALL_SOURCES=[
+  window.IT_Q,
   window.Q,
   window.TUNEL_Q,
   window.TIQ_Q,
@@ -72,7 +73,7 @@ const ALL_SOURCES=[
 function normalizePool(){
   const seen=new Set();
   const out=[];
-  ALL_SOURCES.forEach(arr=>{
+  ALL_SOURCES.forEach((arr,sIdx)=>{
     if(!Array.isArray(arr))return;
     arr.forEach((item,idx)=>{
       if(!item)return;
@@ -80,10 +81,10 @@ function normalizePool(){
       const q=(item.q||item.s||"").trim();
       const a=(item.a||(Array.isArray(item.v)?item.v[0]:"")||"").trim();
       if(!q||!a)return;
-      const key=item.id!=null?`id:${item.id}`:`${cat}|${q}`;
+      const key=`${cat}|${q}`;
       if(seen.has(key))return;
       seen.add(key);
-      out.push({id:item.id??(out.length+1),cat,q,a});
+      out.push({id:`${sIdx+1}-${item.id??(idx+1)}`,cat,q,a});
     });
   });
   return out;
@@ -113,7 +114,7 @@ function list(){
   if(!rows.length){el("p","soft","Heç nə tapılmadı. Başqa söz və ya bölmə seçin.");return}
 
   const pages=Math.ceil(rows.length/PER);
-  pg=Math.min(pg,pages-1);
+  pg=Math.max(0,Math.min(pg,pages-1));
   rows.slice(pg*PER,(pg+1)*PER).forEach((item,idx)=>{
     const d=el("details","q");
     const s=el("summary","",null,d);
