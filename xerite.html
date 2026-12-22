@@ -79,7 +79,7 @@ const $ = id => document.getElementById(id);
 const low = s => String(s || "").toLocaleLowerCase("az");
 const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
-let fs = 17;
+let fs = 13;
 const setSize = d => { fs = Math.min(24, Math.max(13, fs + d)); document.documentElement.style.setProperty("--fs", fs + "px"); };
 $("fontDecBtn").onclick = () => setSize(-2);
 $("fontIncBtn").onclick = () => setSize(2);
