@@ -7,8 +7,9 @@
 <meta name="theme-color" content="#0f172a">
 <title>HSMM — Avtovağzal st.</title>
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--line:#475569;--text:#f8fafc;--soft:#94a3b8;--acc:#f97316;--fs:17px;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#0f172a;--card:#1e293b;--line:#475569;--text:#f8fafc;--soft:#94a3b8;--acc:#f97316;--fs:17px;color-scheme:dark}
 *{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.45 Roboto,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
 header{padding:20px 16px 16px;border-bottom:4px solid var(--acc);background:var(--bg)}
 .wrap{max-width:700px;margin:0 auto;width:100%}
@@ -26,7 +27,7 @@ main{flex:1;padding:20px 16px 32px;width:100%}
 <header>
   <div class="wrap">
     <h1>Avtovağzal st. A. Babayev</h1>
-    <p class="sub">HSMM — İşarəvermə sualları, viktorina və mövzular</p>
+    <p class="sub">HSMM — İşarəvermə, TİQ, manevr, istifadə, HSPN, ABMN, viktorina və mövzular</p>
   </div>
 </header>
 <main>
@@ -50,15 +51,21 @@ main{flex:1;padding:20px 16px 32px;width:100%}
       </a>
     </div>
     <div class="foot">
-      <span id="qCount">Hazırlayan: Araz Babayev (Avtovağzal st.)</span>
-      <span>Bakı Metropoliteni QSC</span>
+      <span>Hazırlayan: Araz Babayev (Avtovağzal st.)</span>
+      <span id="qCount">Bakı Metropoliteni QSC</span>
     </div>
   </div>
 </main>
 <script src="./data.js"></script>
+<script src="./data-tunel.js"></script>
+<script src="./data-tiq.js"></script>
+<script src="./data-manevr.js"></script>
+<script src="./data-istifade.js"></script>
+<script src="./data-hspn.js"></script>
+<script src="./data-abmn.js"></script>
 <script>
 if (Array.isArray(window.Q)) {
-  document.getElementById("qCount").textContent = `${Q.length} test sualı`;
+  document.getElementById("qCount").textContent = `${window.Q.length} test sualı · Bakı Metropoliteni QSC`;
 }
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./service-worker.js").catch(() => {});
