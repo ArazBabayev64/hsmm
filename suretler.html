@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./manifest.json">
+<title>Sürətlər — HSMM</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--line:#475569;--text:#f8fafc;--soft:#94a3b8;--acc:#f97316;--fs:17px;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.45 Roboto,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{padding:20px 16px 16px;border-bottom:4px solid var(--acc);position:sticky;top:0;z-index:30;background:var(--bg)}
+.wrap{max-width:700px;margin:0 auto;width:100%}
+h1{font-size:1.6em;font-weight:500;margin:0 0 14px}
+main{flex:1;padding:20px 16px 32px;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:1.5px solid var(--line);border-radius:30px;padding:10px 15px;cursor:pointer}
+header button{border-color:#cbd5e1}
+input{flex:1;min-width:0;border:0;border-radius:18px;padding:14px 18px;background:#fff;color:#0f172a}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+header a{text-decoration:none;color:inherit;border:1.5px solid #cbd5e1;border-radius:30px;padding:10px 6px;font-size:.82em;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header a.on{background:#fff;color:#0f172a;border-color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{padding:7px 12px;font-size:.82em;font-weight:600;background:var(--card);border:1px solid var(--line);color:#cbd5e1}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.card{background:var(--card);border-left:5px solid var(--acc);border-radius:18px;padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 8px;font-size:1em}
+.lead{color:var(--soft);margin:0 0 10px;font-size:.9em;line-height:1.5}
+ul.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.items li{padding:11px 13px;border-radius:14px;background:rgba(15,23,42,.65);border:1px solid var(--line);font-size:.9em;line-height:1.5}
+.num-highlight{color:var(--acc);font-weight:700}
+.search-mark{background:#facc15;color:#0f172a;border-radius:4px;padding:0 2px}
+.empty{text-align:center;padding:28px 16px;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Avtovağzal st. A. Babayev</h1>
+    <div class="row" style="flex-wrap:nowrap">
+      <input id="speedSearch" type="search" placeholder="Sürətlərdə axtar: 35, ALİ, manevr, depo..." autocomplete="off">
+      <button id="fontDecBtn" type="button">A−</button>
+      <button id="fontIncBtn" type="button">A+</button>
+    </div>
+    <nav>
+      <a href="./suallar.html">Suallar</a>
+      <a href="./viktorina.html">Viktorina</a>
+      <a href="./movzular.html">Mövzular</a>
+      <a href="./suretler.html" class="on">Sürətlər</a>
+      <a href="./xerite.html">Xəritə</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div id="speedChips" class="chips"></div>
+    <section id="speedList"></section>
+  </div>
+</main>
+<script src="./data-topics.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const low = s => String(s || "").toLocaleLowerCase("az");
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  let fs = 17;
+  const setSize = d => { fs = Math.min(24, Math.max(13, fs + d)); document.documentElement.style.setProperty("--fs", fs + "px"); };
+  $("fontDecBtn").onclick = () => setSize(-2);
+  $("fontIncBtn").onclick = () => setSize(2);
+
+  const source = Array.isArray(window.TOPICS_DATA) ? window.TOPICS_DATA : [];
+  const speedTopics = source.filter(t => low(t.title).includes("sürətlər"));
+  const SPEEDS = ["", "35 km/saat", "25 km/saat", "20 km/saat", "15 km/saat", "10 km/saat", "5 km/saat", "3 km/saat"];
+  let activeSpeed = "";
+
+  function highlight(text, query) {
+    const escaped = esc(text);
+    if (!query) return escaped.replace(/(\d+(?:[.,]\d+)?)/g, '<span class="num-highlight">$1</span>');
+    const safe = esc(query).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(`(${safe})`, "gi");
+    return escaped.split(/(\d+(?:[.,]\d+)?)/g).map(part => {
+      if (/^\d+(?:[.,]\d+)?$/.test(part)) {
+        return `<span class="num-highlight">${part.replace(regex, '<mark class="search-mark">$1</mark>')}</span>`;
+      }
+      return part.replace(regex, '<mark class="search-mark">$1</mark>');
+    }).join("");
+  }
+
+  function renderChips() {
+    $("speedChips").innerHTML = SPEEDS.map(sp =>
+      `<button type="button" data-speed="${esc(sp)}" class="chip${activeSpeed === sp ? " on" : ""}">${esc(sp || "Hamısı")}</button>`
+    ).join("");
+    $("speedChips").querySelectorAll("button").forEach(btn => {
+      btn.onclick = () => {
+        activeSpeed = btn.dataset.speed || "";
+        renderChips();
+        renderList();
+      };
+    });
+  }
+
+  function renderList() {
+    const q = ($("speedSearch").value || "").trim();
+    const lower = low(q);
+    if (!speedTopics.length) {
+      $("speedList").innerHTML = '<div class="empty">Sürətlər məlumatı tapılmadı. <code>data-topics.js</code> faylını qovluğa əlavə edin.</div>';
+      return;
+    }
+    const html = speedTopics.map(topic => {
+      const items = (topic.items || []).filter(item => {
+        const matchSp = !activeSpeed || item.startsWith(activeSpeed);
+        const matchQ = !lower || low(item).includes(lower) || low(topic.title).includes(lower);
+        return matchSp && matchQ;
+      });
+      if (!items.length) return "";
+      return `
+        <div class="card">
+          <h2>${highlight(topic.title, q)}</h2>
+          ${topic.lead ? `<p class="lead">${highlight(topic.lead, q)}</p>` : ""}
+          <ul class="items">${items.map(i => `<li>${highlight(i, q)}</li>`).join("")}</ul>
+        </div>
+      `;
+    }).join("");
+    $("speedList").innerHTML = html || '<div class="empty">Uyğun bənd tapılmadı.</div>';
+  }
+
+  $("speedSearch").addEventListener("input", renderList);
+  renderChips();
+  renderList();
+})();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+</script>
+</body>
+</html>
