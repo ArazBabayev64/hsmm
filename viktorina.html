@@ -48,7 +48,7 @@ input{flex:1;min-width:0;border:0;border-radius:18px;padding:14px 18px;backgroun
 const $=id=>document.getElementById(id);
 function el(tag,cls,text,parent){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;(parent||$("main")).append(e);return e}
 function btn(cls,text,fn,parent){const b=el("button",cls,text,parent);b.onclick=fn;return b}
-let fs=17;const size=d=>{fs=Math.min(24,Math.max(13,fs+d));document.documentElement.style.setProperty("--fs",fs+"px")};
+let fs=13;const size=d=>{fs=Math.min(24,Math.max(13,fs+d));document.documentElement.style.setProperty("--fs",fs+"px")};
 $("minus").onclick=()=>size(-2);$("plus").onclick=()=>size(2);
 
 const SECTION_TITLE="İşarəvermə";
