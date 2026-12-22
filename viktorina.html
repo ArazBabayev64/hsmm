@@ -36,7 +36,7 @@ input{flex:1;min-width:0;border:0;border-radius:18px;padding:14px 18px;backgroun
 </header>
 <main id="main"></main>
 
-<script src="./data.js"></script>
+<script src="./data-it.js"></script>
 <script src="./data-tunel.js"></script>
 <script src="./data-tiq.js"></script>
 <script src="./data-manevr.js"></script>
@@ -50,7 +50,7 @@ function btn(cls,text,fn,parent){const b=el("button",cls,text,parent);b.onclick=
 let fs=17;const size=d=>{fs=Math.min(24,Math.max(13,fs+d));document.documentElement.style.setProperty("--fs",fs+"px")};
 $("minus").onclick=()=>size(-2);$("plus").onclick=()=>size(2);
 
-const SECTION_TITLE="İşarəvermə Üzrə Təlimat";
+const SECTION_TITLE="İşarəvermə";
 const B=[
   [2,"0.040-dan artıq maillikdə maneə yeri necə çəpərlənir?","Hər iki tərəfdən 75 m-dən az olmayaraq və hər iki stansiyada platformanın baş tərəfində daşınan dayanma işarəsi qoyulmaqla","Yalnız yaxınlaşma tərəfindən 50 m məsafədə qırmızı bayraqla","Yalnız yol mənzili bağlandıqda 100 m məsafədə sarı fənərlə","Yalnız çıxış svetoforunun qarşısında avtostopla"],
   [2,"«5» işarə nişanı nəyi bildirir?","5 vaqondan ibarət qatarın birinci vaqonunun dayanma yerini","5 km/saat sürət məhdudiyyətini","5 dəqiqəlik dayanma müddətini","5-ci blok-sahənin sərhəddini"]
@@ -60,18 +60,21 @@ const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)
 
 function buildQuizPool(){
   const raw=[];
-  const extraLists=[window.TUNEL_Q,window.TIQ_Q,window.MANEVR_Q,window.ISTIFADE_Q,window.HSPN_Q,window.ABMN_Q];
+  const extraLists=[window.IT_Q,window.TUNEL_Q,window.TIQ_Q,window.MANEVR_Q,window.ISTIFADE_Q,window.HSPN_Q,window.ABMN_Q];
   const seen=new Set();
 
   extraLists.forEach(arr=>{
     if(!Array.isArray(arr))return;
     arr.forEach(item=>{
-      if(!item||!item.q||!item.a)return;
-      const cat=(item.cat||"Ümumi").trim();
-      const key=`${cat}|${item.q.trim()}`;
+      if(!item)return;
+      const cat=(item.cat||item.k||"Ümumi").trim();
+      const q=(item.q||item.s||"").trim();
+      const a=(item.a||(Array.isArray(item.v)?item.v[0]:"")||"").trim();
+      if(!q||!a)return;
+      const key=`${cat}|${q}`;
       if(seen.has(key))return;
       seen.add(key);
-      raw.push({k:cat,s:item.q.trim(),ans:item.a.trim(),fixedOpts:null});
+      raw.push({k:cat,s:q,ans:a,fixedOpts:Array.isArray(item.v)&&item.v.length>=2?item.v:null});
     });
   });
 
