@@ -1,11 +1,13 @@
-const CACHE_NAME = "hsmm-v1";
+const CACHE_NAME = "hsmm-v2";
 const ASSETS = [
   "./",
   "./suallar.html",
   "./viktorina.html",
   "./movzular.html",
+  "./suretler.html",
   "./xerite.html",
   "./data.js",
+  "./data-topics.js",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
