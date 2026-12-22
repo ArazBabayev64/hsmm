@@ -48,7 +48,8 @@ function el(tag,cls,text,parent){const e=document.createElement(tag);if(cls)e.cl
 function btn(cls,text,fn,parent){const b=el("button",cls,text,parent);b.onclick=fn;return b}
 let fs=17;const size=d=>{fs=Math.min(24,Math.max(13,fs+d));document.documentElement.style.setProperty("--fs",fs+"px")};
 $("minus").onclick=()=>size(-2);$("plus").onclick=()=>size(2);
-const K=["1. Svetoforlar və ALİ Göstəriciləri","2. İşarə Nişanları və Çəpərləmə","3. Səs, Əl və İşıq İşarələri","4. Qatarların Nişanlanması və Təlimat Qaydaları"];
+
+const SECTION_TITLE="İşarəvermə Üzrə Təlimat";
 const B=[
 [2,"0.040-dan artıq maillikdə maneə yeri necə çəpərlənir?","Hər iki tərəfdən 75 m-dən az olmayaraq və hər iki stansiyada platformanın baş tərəfində daşınan dayanma işarəsi qoyulmaqla","Yalnız yaxınlaşma tərəfindən 50 m məsafədə qırmızı bayraqla","Yalnız yol mənzili bağlandıqda 100 m məsafədə sarı fənərlə","Yalnız çıxış svetoforunun qarşısında avtostopla"],
 [2,"«5» işarə nişanı nəyi bildirir?","5 vaqondan ibarət qatarın birinci vaqonunun dayanma yerini","5 km/saat sürət məhdudiyyətini","5 dəqiqəlik dayanma müddətini","5-ci blok-sahənin sərhəddini"],
@@ -122,7 +123,7 @@ const B=[
 [2,"Xəbərdarlıq olmadıqda qatar təhlükəli yerdə hansı sürətlə hərəkət etməlidir?","20 km/saatdan çox olmayan sürətlə","50 km/saatdan çox olmayan sürətlə","60 km/saat sürətlə","3 km/saat sürətlə"],
 [4,"İşarə nəyə xidmət edir?","Hərəkət təhlükəsizliyinin təmin olunmasına, hərəkətin və manevr işinin dəqiq təşkilinə","Yalnız sərnişin məlumatlandırılmasına","Yalnız enerji qənaətinə","Yalnız reklam məqsədinə"],
 [1,"İdarə olunma üsuluna görə svetoforların növləri hansılardır?","Avtomat təsirli, yarımavtomat təsirli və müstəqil (çəpərləmə)","Yalnız elektrik və mexaniki","Yalnız qülləli və cırtdan","Yalnız giriş və çıxış"],
-[3,"İkinci xəbərdarlıq işarəsi necə verilir?","İşçi işıqlarının 5 saniyə fasilə ilə üç dəfə söndürülüb-yandırılması ilə","İki dəfə söndürülüb-yandırılması ilə","Bir dəfə söndürülüb-yandırılması ilə","1 dəqiqə fasiləsiz yanıb-sönməsi ilə"],
+[3,"İkinci xəbərdarlıq işarəsi necə verilir?","İşçi işıqlarının 5 saniyə fasilə ilə üç dəfə söndürülüb-yandırılması ilə","İki dəfə söndürülülüb-yandırılması ilə","Bir dəfə söndürülüb-yandırılması ilə","1 dəqiqə fasiləsiz yanıb-sönməsi ilə"],
 [3,"İkinci xəbərdarlıq işarəsini kim verir?","Stansiya növbətçisi","Maşinist","Elektrik mexaniki","Dəmiryolçu"],
 [3,"İkinci xəbərdarlıq işarəsi nə zaman verilir?","Birinci xəbərdarlıq işarəsindən 15 dəqiqə sonra","Vaxt işarəsindən 5 dəqiqə sonra","1 saat sonra","Dərhal"],
 [3,"İkinci xəbərdarlıq işarəsi nəyi bildirir?","Bundan sonra təmas relsi gərginlik altında hesab olunur","İşlərin başlandığını","Qatarın ləğv edildiyini","Yolun bağlandığını"],
@@ -132,7 +133,7 @@ const B=[
 [1,"İşləməyən svetoforun normal vəziyyəti hansıdır?","Söndürülmüş vəziyyəti","Qırmızı işıq","Yaşıl işıq","Göy işıq"],
 [1,"İşləməyən svetoforlar necə nişanlanır?","İki çarpaz tamasa ilə","Bir maili zolaqla","Rəqəmlə","«M» hərfi ilə"],
 [1,"İşıqlanan şaquli ox şəkilli marşrut göstəricisinin mənası nədir?","Marşrut baş yol üzrə hərəkət üçün hazırlanmışdır","Marşrut yan yol üzrə hazırlanmışdır","Yol bağlıdır","Manevr qadağandır"],
-[1,"İşıqlanan üfüqi ox şəkilli marşrut göstəricisinin mənası nədir?","Marşrut yan yol üzrə hərəkət üçün hazırlanmışdır","Marşrut baş yol üzrə hazırlanmışdır","Dayanma tələb olunur","Gərginlik yoxdur"],
+[1,"İşıqlanan üfüqi ox şəkilli marşrut göstəricisinin mənası nədir?","Marşrut yan yol üzrə hazırlanmışdır","Marşrut baş yol üzrə hazırlanmışdır","Dayanma tələb olunur","Gərginlik yoxdur"],
 [1,"Konstruksiyasına görə svetoforların hansı növləri var?","Qülləli, cırtdan, kronşteyn və körpücüklərdə quraşdırılan svetoforlar","Yalnız qülləli və ehtiyat","Yalnız cırtdan və manevr","Yalnız tunel və depo"],
 [2,"Kvadrat formalı, bir tərəfi sarı, digər tərəfi yaşıl lövhələr hansı işarələrə aiddir?","Daşınan işarələrə","Daimi işarələrə","ALİ işarələrinə","Səs işarələrinə"],
 [3,"Qatara «qapıları bağla» işarəsi necə verilir?","Mərkəzində qara dairə olan ağ əl diskini baş üzərində şaquli qaldırmaqla","Qırmızı bayrağı dairəvi hərəkət etdirməklə","İki uzun fitlə","Sarı fənəri aşağıda yelləməklə"],
@@ -224,17 +225,17 @@ const B=[
 [2,"Yaşıl rəngli kvadrat lövhə və ya fənərin yaşıl işığı harada quraşdırılır?","Təhlükəli ərazinin sərhədlərindən 100 m məsafədə","10 m məsafədə","50 m məsafədə","Platformanın əvvəlində"],
 [2,"Yaşıl işıqlı fənərlər təhlükəli yerin sərhədlərindən nəyə görə 100 m məsafədə quraşdırılır?","Beş vaqondan ibarət qatarın uzunluğuna görə","Kabel qənaətinə görə","Svetofor aralığına görə","Tunel əyriliyinə görə"]
 ];
-const Q=B.map(r=>({k:K[r[0]-1],s:r[1],v:r.slice(2),d:0}));
+
+const Q=B.map(r=>({k:SECTION_TITLE,s:r[1],v:r.slice(2),d:0}));
 const low=s=>s.toLocaleLowerCase("az");
-const cats=()=>[...new Set(Q.map(q=>q.k))];
-let cat="";
 let pg=0;const PER=50;
+
 function list(){
- const chips=el("div","row");
- ["",...cats()].forEach(c=>btn("chip"+(c==cat?" on":""),`${c||"Hamısı"} (${Q.filter(q=>!c||q.k==c).length})`,()=>{cat=c;pg=0;render()},chips));
- el("p","soft","Sualın üstünə toxunun, düzgün cavab açılsın.");
  const f=low($("find").value.trim());
- const ids=Q.map((q,i)=>i).filter(i=>(!cat||Q[i].k==cat)&&(!f||low(Q[i].s+" "+Q[i].v[0]).includes(f)));
+ const ids=Q.map((q,i)=>i).filter(i=>!f||low(Q[i].s+" "+Q[i].v[0]).includes(f));
+ const chips=el("div","row");
+ btn("chip on",`${SECTION_TITLE} (${ids.length})`,()=>{pg=0;render()},chips);
+ el("p","soft","Sualın üstünə toxunun, düzgün cavab açılsın.");
  if(!ids.length){el("p","soft","Heç nə tapılmadı. Başqa söz yazın.");return}
  const pages=Math.ceil(ids.length/PER);pg=Math.min(pg,pages-1);
  ids.slice(pg*PER,(pg+1)*PER).forEach(i=>{
@@ -250,7 +251,6 @@ function list(){
 }
 function render(){$("main").textContent="";list()}
 $("find").oninput=()=>{pg=0;render()};render();
-
 </script>
 </body>
 </html>
