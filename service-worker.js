@@ -7,7 +7,7 @@ const ASSETS = [
   "./movzular.html",
   "./suretler.html",
   "./xerite.html",
-  "./data.js",
+  "./data-it.js",
   "./data-tunel.js",
   "./data-tiq.js",
   "./data-manevr.js",
