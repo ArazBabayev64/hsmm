@@ -58,16 +58,35 @@ const B=[
 
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
+function normalizeCat(rawCat, fallback){
+  const c=(rawCat||fallback||"Ümumi").trim();
+  const u=c.toLocaleUpperCase("az");
+  if(u.startsWith("TUNELƏ KEÇİD"))return"Tunelə keçid";
+  if(u.startsWith("İŞARƏVERMƏ"))return"İşarəvermə";
+  if(u==="TİQ")return"Tiq";
+  if(u.startsWith("MANEVR"))return"Manevr";
+  return c;
+}
+
 function buildQuizPool(){
   const raw=[];
-  const extraLists=[window.IT_Q,window.TUNEL_Q,window.TIQ_Q,window.MANEVR_Q,window.ISTIFADE_Q,window.HSPN_Q,window.ABMN_Q];
+  const extraLists=[
+    {arr:window.IT_Q,cat:"İşarəvermə"},
+    {arr:window.EXTRA_Q,cat:"Tunelə keçid"},
+    {arr:window.TUNEL_Q,cat:"Tunelə keçid"},
+    {arr:window.TIQ_Q,cat:"Tiq"},
+    {arr:window.MANEVR_Q,cat:"Manevr"},
+    {arr:window.ISTIFADE_Q,cat:"Ümumi"},
+    {arr:window.HSPN_Q,cat:"Ümumi"},
+    {arr:window.ABMN_Q,cat:"Ümumi"}
+  ];
   const seen=new Set();
 
-  extraLists.forEach(arr=>{
+  extraLists.forEach(({arr,cat:fallbackCat})=>{
     if(!Array.isArray(arr))return;
     arr.forEach(item=>{
       if(!item)return;
-      const cat=(item.cat||item.k||"Ümumi").trim();
+      const cat=normalizeCat(item.cat||item.k,fallbackCat);
       const q=(item.q||item.s||"").trim();
       const a=(item.a||(Array.isArray(item.v)?item.v[0]:"")||"").trim();
       if(!q||!a)return;
@@ -81,7 +100,7 @@ function buildQuizPool(){
   if(Array.isArray(window.Q)){
     window.Q.forEach(item=>{
       if(!item)return;
-      const cat=(item.cat||item.k||"Ümumi").trim();
+      const cat=normalizeCat(item.cat||item.k,"Ümumi");
       const q=(item.q||item.s||"").trim();
       const a=(item.a||(Array.isArray(item.v)?item.v[0]:"")||"").trim();
       if(!q||!a)return;
