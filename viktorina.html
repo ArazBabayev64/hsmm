@@ -48,7 +48,8 @@ function el(tag,cls,text,parent){const e=document.createElement(tag);if(cls)e.cl
 function btn(cls,text,fn,parent){const b=el("button",cls,text,parent);b.onclick=fn;return b}
 let fs=17;const size=d=>{fs=Math.min(24,Math.max(13,fs+d));document.documentElement.style.setProperty("--fs",fs+"px")};
 $("minus").onclick=()=>size(-2);$("plus").onclick=()=>size(2);
-const K=["1. Svetoforlar və ALİ Göstəriciləri","2. İşarə Nişanları və Çəpərləmə","3. Səs, Əl və İşıq İşarələri","4. Qatarların Nişanlanması və Təlimat Qaydaları"];
+
+const SECTION_TITLE="İşarəvermə Üzrə Təlimat";
 const B=[
 [2,"0.040-dan artıq maillikdə maneə yeri necə çəpərlənir?","Hər iki tərəfdən 75 m-dən az olmayaraq və hər iki stansiyada platformanın baş tərəfində daşınan dayanma işarəsi qoyulmaqla","Yalnız yaxınlaşma tərəfindən 50 m məsafədə qırmızı bayraqla","Yalnız yol mənzili bağlandıqda 100 m məsafədə sarı fənərlə","Yalnız çıxış svetoforunun qarşısında avtostopla"],
 [2,"«5» işarə nişanı nəyi bildirir?","5 vaqondan ibarət qatarın birinci vaqonunun dayanma yerini","5 km/saat sürət məhdudiyyətini","5 dəqiqəlik dayanma müddətini","5-ci blok-sahənin sərhəddini"],
@@ -122,7 +123,7 @@ const B=[
 [2,"Xəbərdarlıq olmadıqda qatar təhlükəli yerdə hansı sürətlə hərəkət etməlidir?","20 km/saatdan çox olmayan sürətlə","50 km/saatdan çox olmayan sürətlə","60 km/saat sürətlə","3 km/saat sürətlə"],
 [4,"İşarə nəyə xidmət edir?","Hərəkət təhlükəsizliyinin təmin olunmasına, hərəkətin və manevr işinin dəqiq təşkilinə","Yalnız sərnişin məlumatlandırılmasına","Yalnız enerji qənaətinə","Yalnız reklam məqsədinə"],
 [1,"İdarə olunma üsuluna görə svetoforların növləri hansılardır?","Avtomat təsirli, yarımavtomat təsirli və müstəqil (çəpərləmə)","Yalnız elektrik və mexaniki","Yalnız qülləli və cırtdan","Yalnız giriş və çıxış"],
-[3,"İkinci xəbərdarlıq işarəsi necə verilir?","İşçi işıqlarının 5 saniyə fasilə ilə üç dəfə söndürülüb-yandırılması ilə","İki dəfə söndürülüb-yandırılması ilə","Bir dəfə söndürülüb-yandırılması ilə","1 dəqiqə fasiləsiz yanıb-sönməsi ilə"],
+[3,"İkinci xəbərdarlıq işarəsi necə verilir?","İşçi işıqlarının 5 saniyə fasilə ilə üç dəfə söndürülüb-yandırılması ilə","İki dəfə söndürülülüb-yandırılması ilə","Bir dəfə söndürülüb-yandırılması ilə","1 dəqiqə fasiləsiz yanıb-sönməsi ilə"],
 [3,"İkinci xəbərdarlıq işarəsini kim verir?","Stansiya növbətçisi","Maşinist","Elektrik mexaniki","Dəmiryolçu"],
 [3,"İkinci xəbərdarlıq işarəsi nə zaman verilir?","Birinci xəbərdarlıq işarəsindən 15 dəqiqə sonra","Vaxt işarəsindən 5 dəqiqə sonra","1 saat sonra","Dərhal"],
 [3,"İkinci xəbərdarlıq işarəsi nəyi bildirir?","Bundan sonra təmas relsi gərginlik altında hesab olunur","İşlərin başlandığını","Qatarın ləğv edildiyini","Yolun bağlandığını"],
@@ -132,7 +133,7 @@ const B=[
 [1,"İşləməyən svetoforun normal vəziyyəti hansıdır?","Söndürülmüş vəziyyəti","Qırmızı işıq","Yaşıl işıq","Göy işıq"],
 [1,"İşləməyən svetoforlar necə nişanlanır?","İki çarpaz tamasa ilə","Bir maili zolaqla","Rəqəmlə","«M» hərfi ilə"],
 [1,"İşıqlanan şaquli ox şəkilli marşrut göstəricisinin mənası nədir?","Marşrut baş yol üzrə hərəkət üçün hazırlanmışdır","Marşrut yan yol üzrə hazırlanmışdır","Yol bağlıdır","Manevr qadağandır"],
-[1,"İşıqlanan üfüqi ox şəkilli marşrut göstəricisinin mənası nədir?","Marşrut yan yol üzrə hərəkət üçün hazırlanmışdır","Marşrut baş yol üzrə hazırlanmışdır","Dayanma tələb olunur","Gərginlik yoxdur"],
+[1,"İşıqlanan üfüqi ox şəkilli marşrut göstəricisinin mənası nədir?","Marşrut yan yol üzrə hazırlanmışdır","Marşrut baş yol üzrə hazırlanmışdır","Dayanma tələb olunur","Gərginlik yoxdur"],
 [1,"Konstruksiyasına görə svetoforların hansı növləri var?","Qülləli, cırtdan, kronşteyn və körpücüklərdə quraşdırılan svetoforlar","Yalnız qülləli və ehtiyat","Yalnız cırtdan və manevr","Yalnız tunel və depo"],
 [2,"Kvadrat formalı, bir tərəfi sarı, digər tərəfi yaşıl lövhələr hansı işarələrə aiddir?","Daşınan işarələrə","Daimi işarələrə","ALİ işarələrinə","Səs işarələrinə"],
 [3,"Qatara «qapıları bağla» işarəsi necə verilir?","Mərkəzində qara dairə olan ağ əl diskini baş üzərində şaquli qaldırmaqla","Qırmızı bayrağı dairəvi hərəkət etdirməklə","İki uzun fitlə","Sarı fənəri aşağıda yelləməklə"],
@@ -214,7 +215,7 @@ const B=[
 [3,"Ümumi həyəcan işarəsi necə verilir?","── • • • (bir uzun, üç qısa səs qrupu)","── • • (bir uzun, iki qısa)","• • • (üç qısa)","── ── (iki uzun)"],
 [3,"Ümumi həyəcan işarəsi hansı hallarda verilir?","Maneə/nasazlıq, gərginliyin kəsilməsi zərurəti, toqquşma/kömək və ya əyləc itkisi zamanı","Yalnız növbə dəyişəndə","Yalnız sınaq zamanı","Yalnız stansiyaya girişdə"],
 [3,"Vaxt işarəsini kim verir?","Stansiya növbətçisi","Maşinist köməkçisi","Yol ustası","Sərnişin"],
-[3,"Vaxt işarəsi necə verilir?","İşçi işıqlarının 5 saniyə müddətində bir dəfə söndürülüb-yandırılması ilə","İki dəfə söndürülüb-yandırılması ilə","Üç dəfə söndürülüb-yandırılması ilə","Fitlə"],
+[3,"Vaxt işarəsi necə verilir?","İşçi işıqlarının 5 saniyə müddətində bir dəfə söndürülüb-yandırılması ilə","İki dəfə söndürülülüb-yandırılması ilə","Üç dəfə söndürülüb-yandırılması ilə","Fitlə"],
 [3,"Vaxt işarəsi nə zaman verilir?","Birinci xəbərdarlıq işarəsindən 10 dəqiqə qabaq","Birinci xəbərdarlıqdan 10 dəqiqə sonra","İkinci xəbərdarlıqdan sonra","Gecə yarısı"],
 [3,"Vaxt işarəsinin tələbi nədir?","İşlərin başa çatdırılmasını tələb edir","Gərginlik verməyi","Qatarı dayandırmağı","Tuneli boşaltmağı"],
 [3,"Yanğın həyəcan işarəsi necə verilir?","── • • (bir uzun, iki qısa səs qrupu)","── • • • (bir uzun, üç qısa)","• • (iki qısa)","── (bir uzun)"],
@@ -224,19 +225,19 @@ const B=[
 [2,"Yaşıl rəngli kvadrat lövhə və ya fənərin yaşıl işığı harada quraşdırılır?","Təhlükəli ərazinin sərhədlərindən 100 m məsafədə","10 m məsafədə","50 m məsafədə","Platformanın əvvəlində"],
 [2,"Yaşıl işıqlı fənərlər təhlükəli yerin sərhədlərindən nəyə görə 100 m məsafədə quraşdırılır?","Beş vaqondan ibarət qatarın uzunluğuna görə","Kabel qənaətinə görə","Svetofor aralığına görə","Tunel əyriliyinə görə"]
 ];
-const Q=B.map(r=>({k:K[r[0]-1],s:r[1],v:r.slice(2),d:0}));
+const Q=B.map(r=>({k:SECTION_TITLE,s:r[1],v:r.slice(2),d:0}));
 const low=s=>s.toLocaleLowerCase("az");
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let g=null,timer=null,cat="",sec=30,snd=load("snd",true),best=load("best",0),wrong=load("wrong",[]),ac;
 const RANKS=["HSPN","HSM","HSMM","HSRM","HS","H"];
-let total=load("total",0); // bütün oyunlardakı düzgün cavabların sayı
+let total=load("total",0);
 const rank=()=>RANKS[Math.min(RANKS.length-1,total/10|0)];
 function audio(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=ac||new C();if(ac.state!="running")ac.resume().catch(()=>{});return ac}
 function beep(...notes){if(!snd)return;try{const x=audio();if(!x)return;notes.forEach((f,i)=>{const o=x.createOscillator(),v=x.createGain(),t=x.currentTime+.05+i*.18;o.type="triangle";o.frequency.value=f;v.gain.setValueAtTime(.7,t);v.gain.exponentialRampToValueAtTime(.001,t+.17);o.connect(v);v.connect(x.destination);o.start(t);o.stop(t+.18)})}catch(e){}}
 document.addEventListener("pointerdown",()=>{if(snd)try{audio()}catch(e){}});
-const pool=()=>{const f=low($("find").value.trim());return Q.map((q,i)=>i).filter(i=>(!cat||Q[i].k==cat)&&(!f||low(Q[i].s+" "+Q[i].v[0]).includes(f)))};
+const pool=()=>{const f=low($("find").value.trim());return Q.map((q,i)=>i).filter(i=>!f||low(Q[i].s+" "+Q[i].v[0]).includes(f))};
 function start(ids){if(!ids.length)return;g={ids:mix(ids),i:0,score:0,lives:3,combo:0,half:true,time:true,friend:true,over:false};next()}
 function next(){const q=Q[g.ids[g.i]];g.opts=mix(q.v.map((v,j)=>j));g.pick=null;g.tip=null;g.left=sec;clearInterval(timer);
  if(sec)timer=setInterval(()=>{g.left--;const t=$("time");if(t)t.textContent="⏱ "+g.left;if(g.left<=0)answer(-1)},1000);render()}
@@ -251,17 +252,17 @@ function menu(){
  el("p","soft","3 can (♥), kombo bonusu, 3 kömək və səs effektləri",c);
  const two=el("div","two",null,c),a=el("div","box",null,two),b=el("div","box",null,two);
  el("div","soft","Rekord (Best Score)",a);el("div","big",best+" xal",a);el("div","soft","Cari Rütbə",b);el("div","rank",rank(),b);if(total<50)el("div","soft",`${RANKS[(total/10|0)+1]}: ${10-total%10} düzgün cavab qalıb`,b);
- el("p","cap","KATEQORİYA",c);
+ el("p","cap","BÖLMƏ",c);
  const s=el("select","",null,c);
- ["",...K].forEach(k=>{const o=el("option","",k||`Bütün suallar (1–${Q.length})`,s);o.value=k});
- s.value=cat;s.onchange=()=>{cat=s.value;render()};
+ const o=el("option","",`${SECTION_TITLE} (1–${Q.length})`,s);o.value=SECTION_TITLE;
+ s.value=SECTION_TITLE;s.onchange=()=>{cat=s.value;render()};
  el("p","cap","SUAL TAYMERİ",c);
  const t=el("div","four",null,c);
  [20,30,45,0].forEach(n=>btn(n==sec?"sel":"",n?n+" san":"Limitsiz",()=>{sec=n;render()},t));
  const p=pool(),w=p.filter(i=>wrong.includes(i));
  const mode=(name,text,ids,go)=>{const m=btn("mode","",()=>start(go()),c);el("strong","",name,m);el("span","soft",text,m);m.disabled=!ids.length};
- mode("Təsadüfi 50 sual","Seçilmiş kateqoriyadan qarışıq 50 test sualı",p,()=>mix(p).slice(0,50));
- mode(`Bütün suallar (${p.length})`,"Seçilmiş kateqoriyanın tam sınağı",p,()=>p);
+ mode("Təsadüfi 50 sual",`${SECTION_TITLE} üzrə qarışıq 50 test sualı`,p,()=>mix(p).slice(0,50));
+ mode(`Bütün suallar (${p.length})`,`${SECTION_TITLE} üzrə tam sınaq`,p,()=>p);
  mode(`Səhv etdiklərim (${w.length})`,"Yalnız əvvəl səhv cavab verdiyiniz sualları təkrarlayın",w,()=>w);
 }
 function game(){
@@ -286,7 +287,6 @@ function game(){
 function render(){$("main").textContent="";g?game():menu()}
 $("find").oninput=()=>{clearInterval(timer);g=null;render()};
 render();
-
 </script>
 </body>
 </html>
