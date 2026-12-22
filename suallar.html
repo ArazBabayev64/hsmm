@@ -1,49 +1,217 @@
+
 <!doctype html>
 <html lang="az">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Suallar</title>
+
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--line:#475569;--text:#f8fafc;--soft:#94a3b8;--acc:#f97316;--num:#f87171;--ok:#15803d;--bad:#b91c1c;--fs:17px;color-scheme:dark}
+:root{
+    --bg:#0f172a;
+    --card:#1e293b;
+    --line:#475569;
+    --text:#f8fafc;
+    --soft:#94a3b8;
+    --acc:#f97316;
+    --num:#f87171;
+    --ok:#15803d;
+    --bad:#b91c1c;
+    --fs:17px;
+    color-scheme:dark
+}
+
 *{box-sizing:border-box}
-html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.45 Roboto,system-ui,sans-serif}
-header{padding:20px 16px 16px;border-bottom:4px solid var(--acc)}
-h1{font-size:1.6em;font-weight:500;margin:0 0 16px}
-main{padding:20px 16px;max-width:700px;margin:auto}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-button,input{font:inherit;color:inherit}
-button{background:none;border:1.5px solid var(--line);border-radius:30px;padding:10px 15px;cursor:pointer}
-header button{border-color:#cbd5e1}
-header .on{background:#fff;color:#0f172a}
-.chip.on{background:var(--acc);border-color:var(--acc)}
-input{flex:1;min-width:0;border:0;border-radius:18px;padding:14px 18px;background:#fff;color:#0f172a}
+
+html{
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px)
+}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font:var(--fs)/1.45 Roboto,system-ui,sans-serif
+}
+
+header{
+    padding:20px 16px 16px;
+    border-bottom:4px solid var(--acc)
+}
+
+h1{
+    font-size:1.6em;
+    font-weight:500;
+    margin:0 0 16px
+}
+
+main{
+    padding:20px 16px;
+    max-width:700px;
+    margin:auto
+}
+
+.row{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:12px
+}
+
+button,input{
+    font:inherit;
+    color:inherit
+}
+
+button{
+    background:none;
+    border:1.5px solid var(--line);
+    border-radius:30px;
+    padding:10px 15px;
+    cursor:pointer
+}
+
+header button{
+    border-color:#cbd5e1
+}
+
+header .on{
+    background:#fff;
+    color:#0f172a
+}
+
+.chip.on{
+    background:var(--acc);
+    border-color:var(--acc)
+}
+
+input{
+    flex:1;
+    min-width:0;
+    border:0;
+    border-radius:18px;
+    padding:14px 18px;
+    background:#fff;
+    color:#0f172a
+}
+
 .soft{color:var(--soft)}
-.q{background:var(--card);border-left:5px solid var(--acc);border-radius:18px;margin-bottom:14px}
-.q summary{list-style:none;display:flex;gap:10px;padding:18px;cursor:pointer}
-.q summary::after{content:"▼";margin-left:auto;font-size:.8em}
+
+.q{
+    background:var(--card);
+    border-left:5px solid var(--acc);
+    border-radius:18px;
+    margin-bottom:14px
+}
+
+.q summary{
+    list-style:none;
+    display:flex;
+    gap:10px;
+    padding:18px;
+    cursor:pointer
+}
+
+.q summary::after{
+    content:"▼";
+    margin-left:auto;
+    font-size:.8em
+}
+
 .q[open] summary::after{content:"▲"}
-.q b{color:var(--num);font-weight:500}
-.cat-tag{display:inline-block;margin:0 14px 8px;padding:3px 10px;border-radius:999px;background:#0f172a;border:1px solid var(--line);color:var(--soft);font-size:.78em}
-.v{margin:0 14px 10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line)}
-.q .v:last-child{margin-bottom:0}.q[open]{padding-bottom:14px}
-.ok{background:var(--ok)!important;border-color:var(--ok)!important}
-.main{background:var(--acc);border-color:var(--acc);width:100%;padding:14px}
-.mode{display:block;width:100%;text-align:left;border-radius:16px;padding:16px;margin-top:14px}
+
+.q b{
+    color:var(--num);
+    font-weight:500
+}
+
+.cat-tag{
+    display:inline-block;
+    margin:0 14px 8px;
+    padding:3px 10px;
+    border-radius:999px;
+    background:#0f172a;
+    border:1px solid var(--line);
+    color:var(--soft);
+    font-size:.78em
+}
+
+.v{
+    margin:0 14px 10px;
+    padding:10px 14px;
+    border-radius:12px;
+    border:1px solid var(--line)
+}
+
+.q .v:last-child{margin-bottom:0}
+.q[open]{padding-bottom:14px}
+
+.ok{
+    background:var(--ok)!important;
+    border-color:var(--ok)!important
+}
+
+.main{
+    background:var(--acc);
+    border-color:var(--acc);
+    width:100%;
+    padding:14px
+}
+
+.mode{
+    display:block;
+    width:100%;
+    text-align:left;
+    border-radius:16px;
+    padding:16px;
+    margin-top:14px
+}
+
 button:disabled{opacity:.45}
-header a{text-decoration:none;color:inherit;border:1.5px solid #cbd5e1;border-radius:30px;padding:10px 15px}
-header a.on{background:#fff;color:#0f172a}
+
+header a{
+    text-decoration:none;
+    color:inherit;
+    border:1.5px solid #cbd5e1;
+    border-radius:30px;
+    padding:10px 15px
+}
+
+header a.on{
+    background:#fff;
+    color:#0f172a
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>Avtovağzal st. A. Babayev</h1>
-<div class="row" style="flex-wrap:nowrap"><input id="find" type="search" placeholder="Axtar: sürət, tunel, svetofor, ABMN..." aria-label="Axtar"><button id="minus">A−</button><button id="plus">A+</button></div>
-<nav class="row" style="margin:0"><a href="suallar.html" class="on">Suallar</a><a href="viktorina.html">Viktorina</a><a href="movzular.html">Mövzular</a><a href="xerite.html">Xəritə</a></nav>
+    <h1>Avtovağzal st. A. Babayev</h1>
+
+    <div class="row" style="flex-wrap:nowrap">
+        <input
+            id="find"
+            type="search"
+            placeholder="Axtar: sürət, tunel, svetofor, ABMN..."
+            aria-label="Axtar"
+        >
+        <button id="minus">A−</button>
+        <button id="plus">A+</button>
+    </div>
+
+    <nav class="row" style="margin:0">
+        <a href="suallar.html" class="on">Suallar</a>
+        <a href="viktorina.html">Viktorina</a>
+        <a href="movzular.html">Mövzular</a>
+        <a href="xerite.html">Xəritə</a>
+    </nav>
 </header>
+
 <main id="main"></main>
 
+<!-- Mövcud sual faylları -->
 <script src="./data-it.js"></script>
 <script src="./data-tunel.js"></script>
 <script src="./data-tiq.js"></script>
@@ -51,92 +219,273 @@ header a.on{background:#fff;color:#0f172a}
 <script src="./data-istifade.js"></script>
 <script src="./data-hspn.js"></script>
 <script src="./data-abmn.js"></script>
-<script>
-const $=id=>document.getElementById(id);
-function el(tag,cls,text,parent){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;(parent||$("main")).append(e);return e}
-function btn(cls,text,fn,parent){const b=el("button",cls,text,parent);b.onclick=fn;return b}
-let fs=17;
-const size=d=>{fs=Math.min(24,Math.max(13,fs+d));document.documentElement.style.setProperty("--fs",fs+"px")};
-$("minus").onclick=()=>size(-2);$("plus").onclick=()=>size(2);
 
+<!-- Yeni elektrik sualları -->
+<script src="./data-elektrik.js"></script>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function el(tag,cls,text,parent){
+    const e=document.createElement(tag);
+
+    if(cls)e.className=cls;
+    if(text!=null)e.textContent=text;
+
+    (parent||$("main")).append(e);
+
+    return e;
+}
+
+function btn(cls,text,fn,parent){
+    const b=el("button",cls,text,parent);
+    b.onclick=fn;
+    return b;
+}
+
+let fs=17;
+
+const size=d=>{
+    fs=Math.min(24,Math.max(13,fs+d));
+    document.documentElement.style.setProperty("--fs",fs+"px");
+};
+
+$("minus").onclick=()=>size(-2);
+$("plus").onclick=()=>size(2);
+
+
+// Bütün sual mənbələri
 const ALL_SOURCES=[
-  window.IT_Q,
-  window.EXTRA_Q,
-  window.TUNEL_Q,
-  window.TIQ_Q,
-  window.MANEVR_Q,
-  window.ISTIFADE_Q,
-  window.HSPN_Q,
-  window.ABMN_Q
+    window.IT_Q,
+    window.EXTRA_Q,
+    window.TUNEL_Q,
+    window.TIQ_Q,
+    window.MANEVR_Q,
+    window.ISTIFADE_Q,
+    window.HSPN_Q,
+    window.ABMN_Q,
+
+    // Elektrik təhlükəsizliyi sualları
+    Array.isArray(window.elektrik_q)
+        ? window.elektrik_q.map(item=>({
+            cat:"Elektrik təhlükəsizliyi",
+            q:item.sual,
+            a:item.cavab
+        }))
+        : []
 ];
 
+
+// Sualları vahid formata salırıq
 function normalizePool(){
-  const seen=new Set();
-  const out=[];
-  ALL_SOURCES.forEach((arr,sIdx)=>{
-    if(!Array.isArray(arr))return;
-    arr.forEach((item,idx)=>{
-      if(!item)return;
-      const cat=(item.cat||item.k||"Ümumi").trim();
-      const q=(item.q||item.s||"").trim();
-      const a=(item.a||(Array.isArray(item.v)?item.v[0]:"")||"").trim();
-      if(!q||!a)return;
-      const key=`${cat}|${q}`;
-      if(seen.has(key))return;
-      seen.add(key);
-      out.push({id:`${sIdx+1}-${item.id??(idx+1)}`,cat,q,a});
+
+    const seen=new Set();
+    const out=[];
+
+    ALL_SOURCES.forEach((arr,sIdx)=>{
+
+        if(!Array.isArray(arr))return;
+
+        arr.forEach((item,idx)=>{
+
+            if(!item)return;
+
+            const cat=(item.cat||item.k||"Ümumi").trim();
+
+            const q=(item.q||item.s||"").trim();
+
+            const a=(
+                item.a||
+                (Array.isArray(item.v)?item.v[0]:"")||
+                ""
+            ).trim();
+
+            if(!q||!a)return;
+
+            const key=`${cat}|${q}`;
+
+            if(seen.has(key))return;
+
+            seen.add(key);
+
+            out.push({
+                id:`${sIdx+1}-${item.id??(idx+1)}`,
+                cat,
+                q,
+                a
+            });
+
+        });
+
     });
-  });
-  return out;
+
+    return out;
 }
+
 
 const Q=normalizePool();
-const cats=["Hamısı",...Array.from(new Set(Q.map(x=>x.cat)))];
+
+const cats=[
+    "Hamısı",
+    ...Array.from(new Set(Q.map(x=>x.cat)))
+];
+
 const low=s=>s.toLocaleLowerCase("az");
-let activeCat="Hamısı",pg=0;
+
+let activeCat="Hamısı";
+let pg=0;
+
 const PER=50;
 
+
+// Sualların siyahısı
 function list(){
-  const f=low($("find").value.trim());
-  const rows=Q.filter(item=>{
-    const catOk=activeCat==="Hamısı"||item.cat===activeCat;
-    const textOk=!f||low(`${item.cat} ${item.q} ${item.a}`).includes(f);
-    return catOk&&textOk;
-  });
 
-  const chips=el("div","row");
-  cats.forEach(c=>{
-    const cnt=c==="Hamısı"?Q.length:Q.filter(x=>x.cat===c).length;
-    btn("chip"+(c===activeCat?" on":""),`${c} (${cnt})`,()=>{activeCat=c;pg=0;render()},chips);
-  });
+    const f=low($("find").value.trim());
 
-  el("p","soft",`Tapılan suallar: ${rows.length}. Sualın üstünə toxunun, düzgün cavab açılsın.`);
-  if(!rows.length){el("p","soft","Heç nə tapılmadı. Başqa söz və ya bölmə seçin.");return}
+    const rows=Q.filter(item=>{
 
-  const pages=Math.ceil(rows.length/PER);
-  pg=Math.max(0,Math.min(pg,pages-1));
-  rows.slice(pg*PER,(pg+1)*PER).forEach((item,idx)=>{
-    const d=el("details","q");
-    const s=el("summary","",null,d);
-    const t=el("span","",null,s);
-    el("b","",`${pg*PER+idx+1}. `,t);
-    t.append(item.q);
-    el("span","cat-tag",item.cat,d);
-    el("div","v ok",item.a,d);
-  });
+        const catOk=
+            activeCat==="Hamısı"||
+            item.cat===activeCat;
 
-  if(pages<2)return;
-  el("p","soft",`Səhifə ${pg+1}/${pages}`);
-  const nav=el("div","row");
-  for(let n=0;n<pages;n++){
-    btn("chip"+(n===pg?" on":""),`${n*PER+1}–${Math.min(rows.length,(n+1)*PER)}`,()=>{pg=n;render();scrollTo(0,0)},nav);
-  }
-  if(pg+1<pages)btn("main","Növbəti 50 sual",()=>{pg++;render();scrollTo(0,0)});
+        const textOk=
+            !f||
+            low(`${item.cat} ${item.q} ${item.a}`).includes(f);
+
+        return catOk&&textOk;
+    });
+
+
+    // Kateqoriya düymələri
+    const chips=el("div","row");
+
+    cats.forEach(c=>{
+
+        const cnt=c==="Hamısı"
+            ?Q.length
+            :Q.filter(x=>x.cat===c).length;
+
+        btn(
+            "chip"+(c===activeCat?" on":""),
+            `${c} (${cnt})`,
+            ()=>{
+                activeCat=c;
+                pg=0;
+                render();
+            },
+            chips
+        );
+
+    });
+
+
+    el(
+        "p",
+        "soft",
+        `Tapılan suallar: ${rows.length}. Sualın üstünə toxunun, düzgün cavab açılsın.`
+    );
+
+
+    if(!rows.length){
+
+        el(
+            "p",
+            "soft",
+            "Heç nə tapılmadı. Başqa söz və ya bölmə seçin."
+        );
+
+        return;
+    }
+
+
+    // Səhifələmə
+    const pages=Math.ceil(rows.length/PER);
+
+    pg=Math.max(0,Math.min(pg,pages-1));
+
+
+    rows.slice(pg*PER,(pg+1)*PER).forEach((item,idx)=>{
+
+        const d=el("details","q");
+
+        const s=el("summary","",null,d);
+
+        const t=el("span","",null,s);
+
+        el(
+            "b",
+            "",
+            `${pg*PER+idx+1}. `,
+            t
+        );
+
+        t.append(item.q);
+
+        el("span","cat-tag",item.cat,d);
+
+        el("div","v ok",item.a,d);
+
+    });
+
+
+    if(pages<2)return;
+
+
+    el(
+        "p",
+        "soft",
+        `Səhifə ${pg+1}/${pages}`
+    );
+
+    const nav=el("div","row");
+
+    for(let n=0;n<pages;n++){
+
+        btn(
+            "chip"+(n===pg?" on":""),
+            `${n*PER+1}–${Math.min(rows.length,(n+1)*PER)}`,
+            ()=>{
+                pg=n;
+                render();
+                scrollTo(0,0);
+            },
+            nav
+        );
+
+    }
+
+
+    if(pg+1<pages){
+
+        btn(
+            "main",
+            "Növbəti 50 sual",
+            ()=>{
+                pg++;
+                render();
+                scrollTo(0,0);
+            }
+        );
+
+    }
+
 }
 
-function render(){$("main").textContent="";list()}
-$("find").oninput=()=>{pg=0;render()};
+
+function render(){
+    $("main").textContent="";
+    list();
+}
+
+$("find").oninput=()=>{
+    pg=0;
+    render();
+};
+
 render();
+
 </script>
+
 </body>
 </html>
