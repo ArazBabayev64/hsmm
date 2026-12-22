@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./manifest.json">
+<title>Mövzular — HSMM</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--line:#475569;--text:#f8fafc;--soft:#94a3b8;--acc:#f97316;--fs:17px;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.45 Roboto,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{padding:20px 16px 16px;border-bottom:4px solid var(--acc);position:sticky;top:0;z-index:30;background:var(--bg)}
+.wrap{max-width:700px;margin:0 auto;width:100%}
+h1{font-size:1.6em;font-weight:500;margin:0 0 14px}
+main{flex:1;padding:20px 16px;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:1.5px solid var(--line);border-radius:30px;padding:10px 15px;cursor:pointer}
+header button{border-color:#cbd5e1}
+input{flex:1;min-width:0;border:0;border-radius:18px;padding:14px 18px;background:#fff;color:#0f172a}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+header a{text-decoration:none;color:inherit;border:1.5px solid #cbd5e1;border-radius:30px;padding:10px 6px;font-size:.82em;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header a.on{background:#fff;color:#0f172a;border-color:#fff}
+.card{background:var(--card);border-left:5px solid var(--acc);border-radius:18px;padding:18px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.head h2{margin:0;font-size:1.2em}
+.badge{font-size:.82em;font-weight:600;padding:4px 12px;border-radius:30px;background:var(--bg);border:1px solid var(--line);color:var(--acc)}
+details.topic{background:var(--bg);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+details.topic summary{padding:14px 16px;cursor:pointer;font-weight:600;font-size:1em}
+details.topic .body{padding:0 16px 14px;color:var(--soft);font-size:.9em}
+.soft{color:var(--soft)}
+.link{display:inline-block;margin-top:8px;color:var(--acc);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Avtovağzal st. A. Babayev</h1>
+    <div class="row" style="flex-wrap:nowrap">
+      <input id="searchInput" type="search" placeholder="Mövzularda axtar: 308, SAT-ALİ, avtostop..." autocomplete="off">
+      <button id="fontDecBtn" type="button">A−</button>
+      <button id="fontIncBtn" type="button">A+</button>
+    </div>
+    <nav>
+      <a href="./suallar.html">Suallar</a>
+      <a href="./viktorina.html">Viktorina</a>
+      <a href="./movzular.html" class="on">Mövzular</a>
+      <a href="./suretler.html">Sürətlər</a>
+      <a href="./xerite.html">Xəritə</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="card">
+      <div class="head">
+        <h2>Mövzular</h2>
+        <span id="topicsCountBadge" class="badge">0 mövzu</span>
+      </div>
+      <div id="topicsList"></div>
+    </section>
+  </div>
+</main>
+<script src="./data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const low = s => (s || "").toLocaleLowerCase("az");
+let fs = 17;
+const setSize = d => { fs = Math.min(24, Math.max(13, fs + d)); document.documentElement.style.setProperty("--fs", fs + "px"); };
+$("fontDecBtn").onclick = () => setSize(-2);
+$("fontIncBtn").onclick = () => setSize(2);
+
+const FALLBACK_TOPICS = [
+  { title: "1. Svetoforlar və ALİ Göstəriciləri", summary: "Avtobloklama, giriş, çıxış, manevr, ehtiyat, təkraredici, çəpərləmə svetoforları və SAT-ALİ." },
+  { title: "2. İşarə Nişanları və Çəpərləmə", summary: "Daimi və daşınan işarələr, maneə və təsərrüfat qatarının çəpərlənməsi, məsafələr." },
+  { title: "3. Səs, Əl və İşıq İşarələri", summary: "Fit, sirena, xəbərdarlıq və həyəcan işarələri, əl diski və fənər tələbləri." },
+  { title: "4. Qatarların Nişanlanması və Təlimat Qaydaları", summary: "Baş və arxa nişanlanma, yol arabacıqları, qanova gərginliyi və təlimat qaydaları." }
+];
+
+function getTopics() {
+  if (Array.isArray(window.TOPICS_DATA) && window.TOPICS_DATA.length) return window.TOPICS_DATA;
+  const base = Array.isArray(window.K) && K.length ? K.map(t => ({ title: t, summary: "" })) : FALLBACK_TOPICS;
+  return base.map((item, idx) => {
+    const title = typeof item === "string" ? item : item.title;
+    const count = Array.isArray(window.Q) ? Q.filter(q => q.k === title).length : 0;
+    const note = typeof item === "object" && item.summary ? item.summary : (count ? `${count} test sualı` : "İcmal");
+    return { title, summary: note, catIndex: idx + 1 };
+  });
+}
+
+function renderTopics() {
+  const f = low($("searchInput").value.trim());
+  const list = getTopics().filter(t => !f || low(`${t.title} ${t.summary || ""} ${(t.body || "")}`).includes(f));
+  $("topicsCountBadge").textContent = `${list.length} mövzu`;
+  const box = $("topicsList");
+  box.textContent = "";
+  if (!list.length) {
+    const p = document.createElement("p");
+    p.className = "soft";
+    p.textContent = "Uyğun mövzu tapılmadı.";
+    box.append(p);
+    return;
+  }
+  list.forEach(t => {
+    const d = document.createElement("details");
+    d.className = "topic";
+    const s = document.createElement("summary");
+    s.textContent = t.title;
+    const b = document.createElement("div");
+    b.className = "body";
+    b.textContent = t.body || t.summary || "";
+    if (t.catIndex) {
+      const a = document.createElement("a");
+      a.className = "link";
+      a.href = `./suallar.html?cat=${t.catIndex}`;
+      a.textContent = "Bölmənin suallarına keç →";
+      b.append(document.createElement("br"), a);
+    }
+    d.append(s, b);
+    box.append(d);
+  });
+}
+
+$("searchInput").oninput = renderTopics;
+renderTopics();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+</script>
+</body>
+</html>
