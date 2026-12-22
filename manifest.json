@@ -2,7 +2,7 @@
   "name": "HSMM — Avtovağzal st.",
   "short_name": "HSMM",
   "description": "Bakı Metropoliteni işarəvermə, suallar və viktorina",
-  "start_url": "./suallar.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0f172a",
