@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./manifest.json">
+<title>Bakı metrosu — HSMM</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--line:#475569;--text:#f8fafc;--soft:#94a3b8;--acc:#f97316;--r:#ef4444;--g:#22c55e;--p:#a855f7;--fs:17px;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fs)/1.45 Roboto,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{padding:20px 16px 16px;border-bottom:4px solid var(--acc);position:sticky;top:0;z-index:30;background:var(--bg)}
+.wrap{max-width:700px;margin:0 auto;width:100%}
+h1{font-size:1.6em;font-weight:500;margin:0 0 14px}
+main{flex:1;padding:20px 16px 32px;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:1.5px solid var(--line);border-radius:30px;padding:10px 15px;cursor:pointer}
+header button{border-color:#cbd5e1}
+input{flex:1;min-width:0;border:0;border-radius:18px;padding:14px 18px;background:#fff;color:#0f172a}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+header a{text-decoration:none;color:inherit;border:1.5px solid #cbd5e1;border-radius:30px;padding:10px 6px;font-size:.82em;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header a.on{background:#fff;color:#0f172a;border-color:#fff}
+.sub{color:var(--soft);margin:0 0 14px;font-size:.92em}
+.stats{display:flex;gap:8px;margin-bottom:14px}
+.stats div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stats b{display:block;font-size:1.35em;color:var(--acc)}
+.stats span{font-size:.78em;color:var(--soft)}
+.chips{display:flex;gap:8px;margin-bottom:12px}
+.chips button{flex:1;min-height:44px;border-radius:14px;border:2px solid var(--c);background:var(--card);color:var(--text);font-weight:600;font-size:.92em}
+.chips button.on{background:var(--c);color:#fff}
+.meta{color:var(--soft);font-size:.86em;margin:0 0 8px}
+ol{list-style:none;margin:0;padding:6px 14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--lc);border-radius:18px}
+li{position:relative}
+li::before{content:"";position:absolute;left:9px;width:5px;top:0;bottom:0;background:var(--lc)}
+li:first-child::before{top:50%}li:last-child::before{bottom:50%}
+.st{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:46px;background:none;border:0;padding:8px 0;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:0}
+.dot{width:23px;height:23px;border-radius:50%;border:5px solid var(--lc);background:var(--card);flex:none}
+.badge{margin-left:auto;font-size:.72em;font-weight:600;color:#fff;background:var(--bc);border-radius:20px;padding:3px 9px}
+.info{display:none;margin:0 0 10px 37px;font-size:.88em;color:var(--soft);line-height:1.5}
+li.open .info{display:block}
+li.open .dot{background:var(--lc)}
+.note{margin-top:16px;font-size:.8em;color:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Avtovağzal st. A. Babayev</h1>
+    <div class="row" style="flex-wrap:nowrap">
+      <input id="searchInput" type="search" placeholder="Stansiya və ya memar axtar..." autocomplete="off">
+      <button id="fontDecBtn" type="button">A−</button>
+      <button id="fontIncBtn" type="button">A+</button>
+    </div>
+    <nav>
+      <a href="./suallar.html">Suallar</a>
+      <a href="./viktorina.html">Viktorina</a>
+      <a href="./movzular.html">Mövzular</a>
+      <a href="./suretler.html">Sürətlər</a>
+      <a href="./xerite.html" class="on">Xəritə</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <p class="sub">Xətt seçin, stansiyaya toxunub açılış ilini və memarlarını görün.</p>
+    <div class="stats">
+      <div><b>27</b><span>stansiya</span></div>
+      <div><b>40,7 km</b><span>ümumi uzunluq</span></div>
+      <div><b>1967</b><span>ilk açılış</span></div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="meta" id="meta"></p>
+    <ol id="list"></ol>
+    <p class="note">Mənbələr: Vikipediya və Bakı Metropoliteninin rəsmi saytı (metro.gov.az). Memar adları həmin saytın ingilis dilli səhifələrindən götürülüb, yazılışı fərqli ola bilər. Nəsimi və Xocəsən stansiyaları üçün memar məlumatı tapılmadı. Nizami, Azadlıq prospekti və Avtovağzal haqqında məlumatlar əlavə təqdim olunub. 2026-cı ilin avqustundan Qırmızı və Yaşıl xətlərin ayrılması işləri gedir və həmin müddətdə 28 May ilə Nizami arasında birbaşa qatar əlaqəsi olmur (1news.az, 14 avqust 2026).</p>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const low = s => String(s || "").toLocaleLowerCase("az");
+const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+let fs = 17;
+const setSize = d => { fs = Math.min(24, Math.max(13, fs + d)); document.documentElement.style.setProperty("--fs", fs + "px"); };
+$("fontDecBtn").onclick = () => setSize(-2);
+$("fontIncBtn").onclick = () => setSize(2);
+
+const L = {
+  red: { n: "Qırmızı", c: "var(--r)", info: "13 stansiya · 20,1 km · 1967", s: [
+    ["Həzi Aslanov", 2002, 0, 0, ["Rasim Əliyev", "Akif Abdullayev", "N. Vəliyev", "Konstantin Sençixin"]],
+    ["Əhmədli", 1989, 0, 0, ["«Bakumetro project» İnstitutu"]],
+    ["Xalqlar Dostluğu", 1989, 0, 0, ["Rasim Əliyev", "Akif Abdullayev"]],
+    ["Neftçilər", 1972, 0, 0, ["Z. Ə. İsmayılov", "F. Leontyev"]],
+    ["Qara Qarayev", 1972, 0, 0, ["Hənifə Əsgərov", "Əsgər Hüseynov"]],
+    ["Koroğlu", 1972, 0, 0, ["Həsənağa Məcidov"], "Anton Müller, Valter Höffelner"],
+    ["Ulduz", 1970, 0, 0, ["Ənvər Qasımzadə", "E. Kanusov"]],
+    ["Bakmil", 1979, 0, 0, ["Konstantin Sençixin", "Boris Potapov"]],
+    ["Nəriman Nərimanov", 1967, 0, 0, ["Mikayıl Hüseynov", "Telman Zeynalov", "Xəlil Əliyev"]],
+    ["Gənclik", 1967, 0, 0, ["Konstantin Sençixin", "Rasim Xalafov"]],
+    ["28 May", 1967, "green", "Yaşıl xəttə keçid", ["Y. G. Hacıyev", "Ş. S. Quliyev"]],
+    ["Sahil", 1967, 0, 0, ["A. Surkin", "Xəlil Əliyev"]],
+    ["İçərişəhər", 1967, 0, 0, ["Y. Qədimov", "T. Xanlarov", "Ş. Zeynalova", "Y. Kozlov"]]
+  ]},
+  green: { n: "Yaşıl", c: "var(--g)", info: "10 stansiya + 28 May · 14,5 km · 1976", s: [
+    ["Xətai", 1968, 0, 0, ["Konstantin Sençixin", "Natiq Vəliyev"]],
+    ["Cəfər Cabbarlı", 1993, 0, 0, ["S. Qədimova", "Xanlar Əhmədov"]],
+    ["28 May", 1967, "red", "Qırmızı xəttə keçid", ["Y. G. Hacıyev", "Ş. S. Quliyev"]],
+    ["Nizami", 1976, 0, 0, ["Mikayıl Hüseynov (akademik)"]],
+    ["Elmlər Akademiyası", 1985, 0, 0, ["Mikayıl Hüseynov", "Hacıbala Rəcəbov"]],
+    ["İnşaatçılar", 1985, 0, 0, ["Zeynəb Quliyeva", "Oqtay Şıxəliyev"]],
+    ["20 Yanvar", 1985, 0, 0, ["Konstantin Sençixin", "Hüseynağa Hüseynov (rəssam)", "Şükür Abbasov"]],
+    ["Memar Əcəmi", 1985, "purple", "Bənövşəyi xəttə keçid", ["Talat Xanlarov", "Oqtay Şıxəliyev"]],
+    ["Nəsimi", 2008, 0, 0, []],
+    ["Azadlıq prospekti", 2009, 0, 0, ["Elbay Qasımzadə", "Maqsud Məmmədov", "Zaur Qurbanəliyev"]],
+    ["Dərnəgül", 2011, 0, 0, ["Cahangir Sadıxov", "Kamran Sultanov", "Zaur Qurbanəliyev"]]
+  ]},
+  purple: { n: "Bənövşəyi", c: "var(--p)", info: "4 stansiya · 6,1 km · 2016", s: [
+    ["Memar Əcəmi-2", 2016, "green", "Yaşıl xəttə keçid", ["Cahangir Sadıxov", "Zaur Qurbanəliyev"]],
+    ["Avtovağzal", 2016, 0, 0, [], 0, [
+      "Tikintisinə 2009-cu ilin sentyabrında başlanılıb.",
+      "Layihə işləri «Bakımetrolayihə» İnstitutu tərəfindən yerinə yetirilib.",
+      "Stansiya platformadan, 2 vestibüldən, 8 çıxışdan, havalandırma keçidindən və vestibüllərin üzərindəki iki piramidadan ibarətdir. Kompleksin ümumi uzunluğu təxminən 560 metrdir.",
+      "Platformanın uzunluğu 144 metrdir (Memar Əcəmi-2 ilə eynidir). Bu, əvvəlki stansiyalardakı 5 əvəzinə 7 vaqonun daxil olmasına imkan verir.",
+      "Stansiya və keçidlərdə müxtəlif hündürlüklü 20 eskalator, çıxışlarda isə 8 travelator var. Fiziki imkanları məhdud insanlar üçün lift quraşdırılıb."
+    ]],
+    ["8 Noyabr", 2021, 0, 0, ["Cahangir Sadıxov"]],
+    ["Xocəsən", 2022, 0, 0, []]
+  ]}
+};
+
+let currentLine = "red";
+
+function show(k) {
+  currentLine = k;
+  const d = L[k];
+  const f = low($("searchInput").value.trim());
+  const list = d.s.filter(x => !f || low([x[0], x[1], x[3] || "", ...(x[4] || []), x[5] || "", ...(x[6] || [])].join(" ")).includes(f));
+
+  $("meta").textContent = `${d.n} xətt: ${d.info}` + (f ? ` · tapıldı: ${list.length}` : "");
+  document.querySelectorAll("#chips button").forEach(b => { b.className = b.dataset.l === k ? "on" : ""; });
+
+  const ol = $("list");
+  ol.style.setProperty("--lc", d.c);
+  ol.innerHTML = "";
+  if (!list.length) {
+    ol.innerHTML = '<li style="padding:14px 4px;color:var(--soft)">Bu xətdə uyğun stansiya tapılmadı.</li>';
+    return;
+  }
+
+  list.forEach(x => {
+    const li = document.createElement("li");
+    li.style.setProperty("--lc", d.c);
+    const t = x[2] ? `<span class="badge" style="--bc:${L[x[2]].c}">keçid</span>` : "";
+    const a = x[4];
+    let h = `Açılış ili: ${x[1]}`;
+    if (x[3]) h += `<br>${esc(x[3])}`;
+    h += `<br>${a.length ? (a.length > 1 ? "Memarlar" : "Memar") + ": " + esc(a.join(", ")) : (x[6] ? "" : "Memar: məlumat tapılmadı")}`;
+    if (x[5]) h += `<br>Yenidənqurma: ${esc(x[5])}`;
+    if (x[6]) x[6].forEach(s => { h += `<br>${esc(s)}`; });
+    li.innerHTML = `<button class="st" aria-expanded="false"><span class="dot"></span><span>${esc(x[0])}</span>${t}</button><div class="info">${h}</div>`;
+    const b = li.firstChild;
+    b.onclick = () => { const o = li.classList.toggle("open"); b.setAttribute("aria-expanded", o); };
+    ol.appendChild(li);
+  });
+}
+
+const ch = $("chips");
+Object.keys(L).forEach(k => {
+  const b = document.createElement("button");
+  b.dataset.l = k;
+  b.textContent = L[k].n;
+  b.style.setProperty("--c", L[k].c);
+  b.onclick = () => show(k);
+  ch.appendChild(b);
+});
+
+$("searchInput").oninput = () => show(currentLine);
+show("red");
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+</script>
+</body>
+</html>
